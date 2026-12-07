@@ -11,7 +11,7 @@ and keep it playing wherever you go.
 
 <br />
 
-![Minecraft 1.21.11 | 26.1 | 26.2](https://img.shields.io/badge/Minecraft-1.21.11%20%7C%2026.1%20%7C%2026.2-4C9F70?style=flat-square)
+![Minecraft 1.21 – 26.4](https://img.shields.io/badge/Minecraft-1.21%20%E2%80%93%2026.4-4C9F70?style=flat-square)
 ![Loader: Fabric](https://img.shields.io/badge/Loader-Fabric-DBB668?style=flat-square)
 ![Side: Client](https://img.shields.io/badge/Side-Client--only-4C9BE3?style=flat-square)
 ![Java 21 | 25](https://img.shields.io/badge/Java-21%20%7C%2025-E3A44C?style=flat-square)
@@ -156,6 +156,8 @@ when the game starts and shows a toast if a newer version is out. Turn it off un
 
 ```bash
 ./gradlew buildAll          # every version
+./gradlew :v26_4:build      # 26.4
+./gradlew :v26_3:build      # 26.3
 ./gradlew :v26_2:build      # 26.2
 ./gradlew :v26_1:build      # 26.1
 ./gradlew :v1_21_11:build   # 1.21.11
@@ -165,7 +167,7 @@ when the game starts and shows a toast if a newer version is out. Turn it off un
 ./gradlew :v1_21:build      # 1.21 - 1.21.1
 ```
 
-Santora works with **1.21.x** as well as **26.1** and **26.2**.
+Santora works with **1.21.x** as well as **26.1** through **26.4**.
 
 | Download | Works on |
 | --- | --- |
@@ -176,6 +178,8 @@ Santora works with **1.21.x** as well as **26.1** and **26.2**.
 | `santora-mc1.21.11` | 1.21.11 |
 | `santora-mc26.1` | 26.1, 26.1.1, 26.1.2 |
 | `santora-mc26.2` | 26.2 |
+| `santora-mc26.3` | 26.3 |
+| `santora-mc26.4` | 26.4 (rc-1 onwards) |
 
 ---
 

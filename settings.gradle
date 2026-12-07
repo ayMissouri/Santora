@@ -13,7 +13,7 @@ rootProject.name = 'santora'
 
 include 'core'
 
-['v1_21', 'v1_21_2', 'v1_21_6', 'v1_21_9', 'v1_21_11', 'v26_1', 'v26_2'].each {
+['v1_21', 'v1_21_2', 'v1_21_6', 'v1_21_9', 'v1_21_11', 'v26_1', 'v26_2', 'v26_3', 'v26_4'].each {
 	include it
 	project(":${it}").projectDir = file("targets/${it}")
 }

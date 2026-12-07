@@ -3,7 +3,7 @@ plugins {
 }
 
 base {
-	archivesName = "${archives_base_name}-mc${minecraft_version_262}"
+	archivesName = "${archives_base_name}-mc${minecraft_label_262}"
 }
 
 repositories {
@@ -43,19 +43,19 @@ dependencies {
 
 processResources {
 	inputs.property 'version', project.version
-	inputs.property 'minecraft_version', minecraft_version_262
+	inputs.property 'minecraft_range', minecraft_range_262
 	inputs.property 'loader_version', loader_version
 
 	filesMatching('fabric.mod.json') {
 		expand version: project.version,
-			minecraft_version: minecraft_version_262,
+			minecraft_range: minecraft_range_262,
 			loader_version: loader_version
 	}
 }
 
 def collectDist = tasks.register('collectDist', Sync) {
 	from tasks.named('jar')
-	into rootProject.layout.projectDirectory.dir("dist/mc${minecraft_version_262}")
+	into rootProject.layout.projectDirectory.dir("dist/mc${minecraft_label_262}")
 }
 
 tasks.named('build') {

@@ -7,8 +7,6 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.resources.sounds.TickableSoundInstance;
 import net.minecraft.client.sounds.AudioStream;
 import net.minecraft.client.sounds.SoundBufferLibrary;
-import net.minecraft.client.sounds.SoundManager;
-import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 
@@ -34,11 +32,21 @@ public class SantoraSoundInstance extends AbstractSoundInstance implements Ticka
 		this.delay = 0;
 	}
 
+	// Minecraft keeps renaming the method that picks a random track, so instead of overriding it
+	// I just ignore whatever it picked and always hand back the track that was asked for.
 	@Override
-	public WeighedSoundEvents resolve(SoundManager soundManager) {
-		WeighedSoundEvents events = soundManager.getSoundEvent(this.identifier);
-		this.sound = this.forcedSound;
-		return events;
+	public Sound getSound() {
+		return forcedSound;
+	}
+
+	@Override
+	public float getVolume() {
+		return this.volume * forcedSound.getVolume().sample(this.random);
+	}
+
+	@Override
+	public float getPitch() {
+		return this.pitch * forcedSound.getPitch().sample(this.random);
 	}
 
 	@Override

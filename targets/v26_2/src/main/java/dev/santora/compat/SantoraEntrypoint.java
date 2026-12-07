@@ -66,7 +66,6 @@ public final class SantoraEntrypoint implements ClientModInitializer, SantoraPla
 	public KeyMapping registerOpenKey() {
 		openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.santora.open",
-				InputConstants.Type.KEYSYM,
 				InputConstants.KEY_M,
 				KeyMapping.Category.register(id("keys"))));
 		return openKey;
